@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웅촌중학교 학부모 상담/방문 예약</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary-color: #3B82F6; /* Main Blue */
+            --green-color: #10B981;   /* Green for Status */
+            --orange-color: #F97316;  /* Orange for Teacher */
+            --bg-color: #F8FAFC;      /* Light Gray Background */
+            --card-bg: #FFFFFF;
+            --title-color: #FFFFFF;
+            --text-color: #334155;
+            --subtext-color: #64748B;
+            --shadow: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-hover: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            width: 100%;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: clamp(1.5rem, 5vw, 1.9rem);
+            font-weight: 700;
+            line-height: 1.4; /* 줄바꿈 시 줄 간격 조정 */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card-title {
+            padding: 1rem 1.25rem;
+            background-color: var(--primary-color);
+            color: var(--title-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+        
+        .card:nth-of-type(2) .card-title { background-color: var(--green-color); }
+        .card:nth-of-type(3) .card-title { background-color: var(--orange-color); }
+
+        .card-content {
+            padding: 1rem 1.25rem;
+            flex-grow: 1;
+        }
+
+        .card-content h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0 0 0.25rem 0;
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--subtext-color);
+            margin: 0;
+        }
+
+        .footer-text {
+            margin-top: 2.5rem;
+            font-size: 0.85rem;
+            text-align: center;
+            color: var(--subtext-color);
+        }
+        
+        /* --- [수정] 로고 CSS 삭제 --- */
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>웅촌중학교<br>학부모 학교 방문/상담 예약</h1>
+    </header>
+
+    <main class="container">
+        <div class="card" onclick="window.location.href='https://forms.gle/S6D5siYyNW21sQi28'">
+            <div class="card-title">신청</div>
+            <div class="card-content">
+                <h2>방문/상담 신청 (학부모용)</h2>
+                <p>학교 방문/상담이 필요하시면 여기를 눌러 신청서를 작성해주세요.</p>
+            </div>
+        </div>
+        <div class="card" onclick="window.location.href='https://docs.google.com/spreadsheets/d/1HFSNRiZhypWhGTkuO_F_BWaBmDWv5-DrICWzNF7A8d0/edit?usp=sharing'">
+            <div class="card-title">현황</div>
+            <div class="card-content">
+                <h2>예약 현황 확인 (공개용)</h2>
+                <p>신청 전, 실시간 예약 현황을 먼저 확인해주세요.</p>
+            </div>
+        </div>
+        <div class="card" onclick="checkPassword()">
+            <div class="card-title">관리</div>
+            <div class="card-content">
+                <h2>신청 내용 관리 (교직원용)</h2>
+                <p>접수된 상담 내역을 확인하는 교직원 전용 페이지입니다.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-text">
+        <p><strong>✨ 방문 에티켓:</strong> 원활한 상담을 위해 사전 약속은 필수이며, 서로 존중하는 언어로 소통해요.</p>
+    </footer>
+
+    <script>
+        function checkPassword() {
+            const password = prompt("교사용 페이지에 접근하려면 비밀번호를 입력하세요:");
+            const correctPassword = "ucms2250031@!";
+            const teacherUrl = "https://docs.google.com/spreadsheets/d/1rj7VzLgvXMUxehEVNDNG1rJ_hidJU3zxCToQUpNU8Y4/edit?usp=sharing";
+
+            if (password === null) return;
+            if (password === correctPassword) {
+                alert("인증되었습니다. 교사용 페이지로 이동합니다.");
+                window.location.href = teacherUrl;
+            } else {
+                alert("비밀번호가 틀렸습니다. 다시 시도해주세요.");
+            }
+        }
+    </script>
+
+</body>
+</html>
